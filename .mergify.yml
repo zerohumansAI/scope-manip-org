@@ -1,0 +1,22 @@
+merge_queue:
+  mode: parallel
+  max_parallel_checks: 2
+scopes:
+  source:
+    manual:
+queue_rules:
+  - name: default
+    queue_conditions:
+      - base = main
+    merge_conditions:
+      - check-success = ci
+    batch_size: 2
+    batch_max_wait_time: 10 s
+    merge_method: merge
+pull_request_rules:
+  - name: autoqueue
+    conditions:
+      - base = main
+    actions:
+      queue:
+        name: default
